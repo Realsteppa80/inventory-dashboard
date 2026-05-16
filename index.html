@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Dashboard Prototype</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-gray-100 font-sans flex h-screen overflow-hidden">
+
+    <aside class="w-64 bg-white border-r border-gray-200 flex flex-col justify-between p-6">
+        <div>
+            <nav class="space-y-4 mt-8">
+                <a href="#" class="flex items-center gap-3 text-blue-600 font-semibold bg-blue-50 px-4 py-3 rounded-xl transition">
+                    <i data-lucide="layout-dashboard"></i> Dashboard
+                </a>
+                <a href="#" onclick="alert('Navigating to Products...')" class="flex items-center gap-3 text-gray-600 hover:text-blue-600 hover:bg-gray-50 px-4 py-3 rounded-xl transition">
+                    <i data-lucide="shopping-bag"></i> Products
+                </a>
+                <a href="#" onclick="alert('Navigating to Inventory...')" class="flex items-center gap-3 text-gray-600 hover:text-blue-600 hover:bg-gray-50 px-4 py-3 rounded-xl transition">
+                    <i data-lucide="boxes"></i> Inventory
+                </a>
+                <a href="#" onclick="alert('Navigating to Sales Report...')" class="flex items-center gap-3 text-gray-600 hover:text-blue-600 hover:bg-gray-50 px-4 py-3 rounded-xl transition">
+                    <i data-lucide="bar-chart-3"></i> Sales Report
+                </a>
+            </nav>
+        </div>
+        <div class="text-xs text-gray-400 text-center border-t pt-4">
+            v1.0 Prototype
+        </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col overflow-y-auto">
+        
+        <header class="bg-white border-b border-gray-200 p-4 flex items-center justify-between sticky top-0 z-10">
+            <div class="relative w-1/3">
+                <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-gray-400">
+                    <i data-lucide="search" class="w-5 h-5"></i>
+                </span>
+                <input type="text" id="searchInput" placeholder="Search data card names..." 
+                    class="w-full pl-10 pr-4 py-2 border-2 border-purple-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600 transition bg-gray-50">
+            </div>
+
+            <div class="flex gap-3">
+                <button onclick="alert('Opening Inventory Transfer Window...')" class="flex items-center gap-2 bg-gray-800 text-white px-4 py-2 rounded-lg hover:bg-gray-700 transition cursor-pointer">
+                    <i data-lucide="move-horizontal" class="w-4 h-4"></i> Inventory Transfer
+                </button>
+                <button onclick="alert('Opening Add Product Form...')" class="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition cursor-pointer">
+                    <i data-lucide="plus" class="w-4 h-4"></i> Add Product
+                </button>
+            </div>
+        </header>
+
+        <div class="p-8 max-w-7xl w-full mx-auto space-y-6">
+            <div>
+                <h1 class="text-2xl font-bold text-gray-800">Track and Management Inventory Sales and Transactions</h1>
+                <p class="text-sm text-gray-500">Prototype environment with basic filter capabilities.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="card-item bg-white p-6 rounded-2xl shadow-xs border border-gray-200 flex flex-col justify-between min-h-[160px]">
+                    <div class="flex justify-between items-start">
+                        <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Total Sales</h3>
+                        <span class="p-2 bg-green-50 text-green-600 rounded-lg"><i data-lucide="dollar-sign"></i></span>
+                    </div>
+                    <div>
+                        <span class="text-3xl font-bold text-gray-800">$24,500</span>
+                        <p class="text-xs text-green-600 font-medium mt-1">↑ 12% from last week</p>
+                    </div>
+                </div>
+
+                <div class="card-item bg-white p-6 rounded-2xl shadow-xs border border-gray-200 flex flex-col justify-between min-h-[160px]">
+                    <div class="flex justify-between items-start">
+                        <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Unit Sold</h3>
+                        <span class="p-2 bg-blue-50 text-blue-600 rounded-lg"><i data-lucide="package"></i></span>
+                    </div>
+                    <div>
+                        <span class="text-3xl font-bold text-gray-800">1,240</span>
+                        <p class="text-xs text-blue-600 font-medium mt-1">↑ 8% from last week</p>
+                    </div>
+                </div>
+
+                <div class="card-item md:col-span-2 bg-white p-6 rounded-2xl shadow-xs border border-gray-200 flex flex-col justify-between min-h-[160px]">
+                    <div class="flex justify-between items-start">
+                        <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Out of stock</h3>
+                        <span class="p-2 bg-red-50 text-red-600 rounded-lg"><i data-lucide="alert-triangle"></i></span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <span class="text-3xl font-bold text-gray-800">14 Items</span>
+                            <p class="text-xs text-red-500 font-medium mt-1">Requires immediate restock</p>
+                        </div>
+                        <button onclick="alert('Viewing out of stock list...')" class="text-sm text-blue-600 hover:underline font-medium">Review List →</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="card-item bg-white p-6 rounded-2xl shadow-xs border border-gray-200 min-h-[300px] flex flex-col justify-between">
+                    <div class="flex justify-between items-center mb-4">
+                        <div>
+                            <h3 class="font-bold text-gray-800 text-lg">Sales Graph</h3>
+                            <p class="text-xs text-gray-400">Last 7 Days activity representation</p>
+                        </div>
+                        <span class="text-xs bg-gray-100 text-gray-600 px-3 py-1 rounded-full font-medium">Live Feed</span>
+                    </div>
+                    <div class="flex-1 bg-gray-50 rounded-xl border border-dashed border-gray-300 flex items-center justify-center relative overflow-hidden">
+                        <div class="absolute inset-0 opacity-10 bg-[linear-gradient(to_right,#808080_1px,transparent_1px),linear-gradient(to_bottom,#808080_1px,transparent_1px)] bg-[size:24px_24px]"></div>
+                        <p class="text-gray-400 text-sm z-10 font-medium">[ Interactive Chart Container Placeholder ]</p>
+                    </div>
+                </div>
+
+                <div class="card-item bg-white p-6 rounded-2xl shadow-xs border border-gray-200 min-h-[300px] flex flex-col justify-between">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-bold text-gray-800 text-lg">Stocks</h3>
+                        <button onclick="alert('Loading full inventory stock log...')" class="text-sm text-blue-600 hover:underline flex items-center gap-1 font-medium">View all</button>
+                    </div>
+                    <div class="flex-1 overflow-x-auto">
+                        <table class="w-full text-left text-sm text-gray-500">
+                            <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+                                <tr>
+                                    <th class="py-3 px-4">Item Name</th>
+                                    <th class="py-3 px-4">SKU</th>
+                                    <th class="py-3 px-4">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b border-gray-100">
+                                    <td class="py-3 px-4 font-medium text-gray-900">Wireless Headphones</td>
+                                    <td class="py-3 px-4">WH-1000X</td>
+                                    <td class="py-3 px-4 text-green-600 font-semibold">In Stock (45)</td>
+                                </tr>
+                                <tr class="border-b border-gray-100">
+                                    <td class="py-3 px-4 font-medium text-gray-900">Mechanical Keyboard</td>
+                                    <td class="py-3 px-4">MK-85x</td>
+                                    <td class="py-3 px-4 text-yellow-600 font-semibold">Low Stock (3)</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 px-4 font-medium text-gray-900">Smart Watch Series 5</td>
+                                    <td class="py-3 px-4">SW-500</td>
+                                    <td class="py-3 px-4 text-red-600 font-semibold">Out of Stock</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-item bg-white p-6 rounded-2xl shadow-xs border border-gray-200 min-h-[250px] flex flex-col justify-between">
+                <div class="flex justify-between items-center mb-4">
+                    <div>
+                        <h3 class="font-bold text-gray-800 text-lg">Top selling products</h3>
+                        <p class="text-xs text-gray-400">Products contributing most heavily to daily transaction volumes.</p>
+                    </div>
+                    <button onclick="alert('Loading comprehensive sales ledger...')" class="text-sm text-blue-600 hover:underline flex items-center gap-1 font-medium">
+                        View all <i data-lucide="arrow-right" class="w-4 h-4 inline"></i>
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="p-4 bg-gray-50 rounded-xl border border-gray-100">
+                        <span class="text-xs font-bold text-blue-600 uppercase">#1 Best Seller</span>
+                        <h4 class="font-bold text-gray-800 mt-1">Leather Wallet</h4>
+                        <p class="text-sm text-gray-500">452 units sold this month</p>
+                    </div>
+                    <div class="p-4 bg-gray-50 rounded-xl border border-gray-100">
+                        <span class="text-xs font-bold text-purple-600 uppercase">#2 Best Seller</span>
+                        <h4 class="font-bold text-gray-800 mt-1">Ergonomic Office Chair</h4>
+                        <p class="text-sm text-gray-500">310 units sold this month</p>
+                    </div>
+                    <div class="p-4 bg-gray-50 rounded-xl border border-gray-100">
+                        <span class="text-xs font-bold text-amber-600 uppercase">#3 Best Seller</span>
+                        <h4 class="font-bold text-gray-800 mt-1">USB-C Hub Adapter</h4>
+                        <p class="text-sm text-gray-500">289 units sold this month</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // Initialize Lucide Vector Icons
+        lucide.createIcons();
+
+        // Simple Prototype Search Functionality 
+        // Filters cards dynamically as you type based on headers inside them
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const cards = document.querySelectorAll('.card-item');
+
+            cards.forEach(card => {
+                const cardText = card.innerText.toLowerCase();
+                if (cardText.includes(searchTerm)) {
+                    card.style.display = 'flex'; // show
+                    card.style.opacity = '1';
+                } else {
+                    card.style.display = 'none'; // hide
+                }
+            });
+        });
+    </script>
+</body>
+</html>
